@@ -28,8 +28,15 @@ let state = {
   appliedPrice:  null,
 };
 
+// ---- アクセス計測（どの段階まで進んだか。入力内容は送らない） ----
+const STEP_EVENTS = { 2: 'booking_date', 3: 'booking_info', 4: 'booking_confirm', 5: 'generate_lead' };
+function track(name) {
+  if (typeof gtag === 'function') gtag('event', name, { shoot_type: state.type || '' });
+}
+
 // ---- Step navigation ----
 function goStep(n) {
+  if (STEP_EVENTS[n]) track(STEP_EVENTS[n]);
   [1,2,3,4,5].forEach(i => {
     document.getElementById(`panel-${i}`).classList.toggle('active', i===n);
   });
@@ -517,6 +524,7 @@ async function submitBooking() {
     goStep(5);
   } catch(e) {
     console.error('Submit error:', e);
+    track('booking_submit_error');
     btn.disabled = false;
     btn.textContent = '予約リクエストを送信';
     const err = document.getElementById('submit-error');

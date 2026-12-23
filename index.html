@@ -8,6 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
+  <!-- Googleアナリティクス：GA_ID に測定ID（G-で始まる文字列）を入れると有効になります -->
+  <script>
+    const GA_ID = 'G-LN130YFG6V';
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    // 公開サイトでのみ計測（手元での確認は数に含めない）
+    if (GA_ID && location.hostname === 'hsummer-o.github.io') {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    }
+  </script>
 </head>
 <body>
 <div class="container">
